@@ -1,0 +1,404 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .book-details {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .rating-stars label {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #ddd;
+            transition: transform 0.2s;
+        }
+
+        .rating-stars label:hover {
+            transform: scale(1.2);
+        }
+
+        .rating-stars label.text-warning {
+            color: #ffc107;
+        }
+
+        .critique-card {
+            border-left: 4px solid #007bff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .critique-card:hover {
+            transform: translateX(5px);
+        }
+
+        .critique-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .critique-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .critique-note {
+            color: #ffc107;
+            margin: 0.5rem 0;
+        }
+
+        .average-rating {
+            font-size: 1.4rem;
+            color: #ffc107;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .book-actions {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-primary, .btn-outline-primary {
+            border-radius: 30px;
+            padding: 0.8rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid #007bff;
+            color: #007bff;
+            background: white;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+        }
+
+        h1, h3, h5 {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .list-unstyled i {
+            width: 25px;
+            color: #007bff;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            border-radius: 20px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .pagination {
+            margin-top: 2rem;
+        }
+
+        .page-link {
+            border-radius: 8px;
+            margin: 0 3px;
+            color: #007bff;
+            border: none;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .page-link:hover {
+            background-color: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .page-item.active .page-link {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+            border-color: #007bff;
+        }
+
+        .btn-group .btn {
+            padding: 0.4rem 0.8rem;
+            margin: 0 2px;
+        }
+
+        .btn-group .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .description-text {
+            line-height: 1.8;
+            color: #495057;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .critique-text {
+            color: #495057;
+            line-height: 1.6;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        {# Messages flash #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="book-details">
+            <div class="row">
+                <div class="col-md-8">
+                    <h1 class="mb-4">{{ livre.titre }}</h1>
+
+                    <div class="mb-4">
+                        <h5 class="mb-3"><i class="fas fa-info-circle text-primary me-2"></i>Informations</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><strong><i class="fas fa-user me-2"></i>Auteur :</strong> {{ livre.auteur.nom }}</li>
+                            <li class="mb-2"><strong><i class="fas fa-bookmark me-2"></i>Genre :</strong> {{ livre.genre.nom }}</li>
+                            <li class="mb-2"><strong><i class="fas fa-barcode me-2"></i>ISBN :</strong> {{ livre.isbn }}</li>
+                            <li class="mb-2"><strong><i class="fas fa-check-circle me-2"></i>Disponibilité :</strong>
+                                {% if livre.disponible %}
+                                    <span class="badge bg-success">Disponible</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Non disponible</span>
+                                {% endif %}
+                            </li>
+                        </ul>
+                    </div>
+
+                    {% if livre.description %}
+                        <div class="mb-4">
+                            <h5 class="mb-3"><i class="fas fa-align-left text-primary me-2"></i>Description</h5>
+                            <p class="description-text">{{ livre.description }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card mb-4">
+                        <div class="card-body text-center">
+                            <h5 class="card-title mb-3">Note moyenne</h5>
+                            <div class="average-rating">
+                                {% if moyenneNotes > 0 %}
+                                    <div class="display-4 mb-2">{{ moyenneNotes|number_format(1) }}</div>
+                                    <div class="rating-stars justify-content-center">
+                                        {% for i in 1..5 %}
+                                            <label {% if i <= moyenneNotes|round %}class="text-warning"{% else %}class="text-muted"{% endif %}>
+                                                <i class="fas fa-star"></i>
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <small class="text-muted">{{ critiques|length }} avis</small>
+                                {% else %}
+                                    <p class="text-muted">Aucune note pour le moment</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3"><i class="fas fa-book text-primary me-2"></i>Emprunter ce livre</h5>
+                            {% if livre.disponible %}
+                                {% if app.user %}
+                                    {% if canBorrow %}
+                                        {{ form_start(empruntForm, {'action': path('app_livre_show', {id: livre.id})}) }}
+                                            {{ form_widget(empruntForm) }}
+                                            <button type="submit" class="btn btn-primary w-100 mt-3">
+                                                <i class="fas fa-book"></i> Emprunter
+                                            </button>
+                                        {{ form_end(empruntForm) }}
+                                    {% else %}
+                                        <div class="alert alert-warning">
+                                            {% if app.user.hasEmpruntEnRetard %}
+                                                <i class="fas fa-exclamation-triangle"></i> Vous avez des emprunts en retard.
+                                            {% else %}
+                                                <i class="fas fa-exclamation-triangle"></i> Vous avez atteint la limite de 3 emprunts.
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle"></i> 
+                                        <a href="{{ path('app_login') }}" class="alert-link">Connectez-vous</a> 
+                                        pour emprunter ce livre.
+                                    </div>
+                                {% endif %}
+                            {% else %}
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i> Ce livre n'est pas disponible pour le moment.
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Section critiques #}
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="mb-4"><i class="fas fa-comments text-primary me-2"></i>Avis des lecteurs</h3>
+
+                {% if app.user %}
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Ajouter un avis</h5>
+                            {{ form_start(critiqueForm, {'action': path('app_livre_show', {id: livre.id})}) }}
+                                {{ form_widget(critiqueForm) }}
+                                <button type="submit" class="btn btn-primary mt-3">
+                                    <i class="fas fa-paper-plane"></i> Publier mon avis
+                                </button>
+                            {{ form_end(critiqueForm) }}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <a href="{{ path('app_login') }}" class="alert-link">Connectez-vous</a> 
+                        pour laisser un avis sur ce livre.
+                    </div>
+                {% endif %}
+
+                {% if critiques|length > 0 %}
+                    {% for critique in critiques %}
+                        <div class="card critique-card">
+                            <div class="card-body">
+                                <div class="critique-header">
+                                    <div>
+                                        <span class="user-name">{{ critique.utilisateur.nom }}</span>
+                                        <div class="critique-note">
+                                            {% for i in 1..5 %}
+                                                <i class="fas fa-star {% if i <= critique.note %}text-warning{% else %}text-muted{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="critique-date me-3">
+                                            <i class="far fa-clock me-1"></i>{{ critique.dateCreation|date('d/m/Y H:i') }}
+                                        </span>
+                                        {% if app.user and app.user == critique.utilisateur %}
+                                            <div class="btn-group">
+                                                <a href="{{ path('app_critique_edit', {id: critique.id}) }}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <form action="{{ path('app_critique_delete', {id: critique.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer votre avis ?');">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ critique.id) }}">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <p class="critique-text">{{ critique.commentaire }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    {# Pagination #}
+                    {% if totalPages > 1 %}
+                        <nav aria-label="Pagination des avis" class="mt-4">
+                            <ul class="pagination justify-content-center">
+                                {% if currentPage > 1 %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ path('app_livre_show', {id: livre.id, page: currentPage - 1}) }}">
+                                            <i class="fas fa-chevron-left"></i> Précédent
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% for i in 1..totalPages %}
+                                    <li class="page-item {% if i == currentPage %}active{% endif %}">
+                                        <a class="page-link" href="{{ path('app_livre_show', {id: livre.id, page: i}) }}">{{ i }}</a>
+                                    </li>
+                                {% endfor %}
+
+                                {% if currentPage < totalPages %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ path('app_livre_show', {id: livre.id, page: currentPage + 1}) }}">
+                                            Suivant <i class="fas fa-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Aucun avis pour ce livre pour le moment.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

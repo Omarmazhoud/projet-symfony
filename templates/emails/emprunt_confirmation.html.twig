@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation d'emprunt</title>
+</head>
+<body>
+    <h1>Confirmation d'emprunt</h1>
+    
+    <p>Bonjour {{ emprunt.utilisateur.nom }},</p>
+    
+    <p>Nous vous confirmons l'emprunt du livre suivant :</p>
+    
+    <ul>
+        <li><strong>Titre :</strong> {{ emprunt.livre.titre }}</li>
+        <li><strong>Date d'emprunt :</strong> {{ emprunt.date_emprunt|date('d/m/Y') }}</li>
+        <li><strong>Date de retour prévue :</strong> {{ dateRetourPrevue|date('d/m/Y') }}</li>
+    </ul>
+    
+    <p>Merci de bien vouloir retourner le livre à la date prévue.</p>
+    
+    <p>Cordialement,<br>L'équipe de la bibliothèque</p>
+</body>
+</html> 

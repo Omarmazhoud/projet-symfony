@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Rappel de Retour de Livre</title>
+</head>
+<body>
+    <h1>Rappel de Retour de Livre</h1>
+    
+    <p>Bonjour {{ emprunt.utilisateur.nom }},</p>
+    
+    <p>Nous vous rappelons que vous devez retourner le livre suivant dans les 3 jours :</p>
+    
+    <ul>
+        <li><strong>Titre :</strong> {{ emprunt.livre.titre }}</li>
+        <li><strong>Date de retour prévue :</strong> {{ dateRetourPrevue|date('d/m/Y') }}</li>
+    </ul>
+    
+    <p>Instructions pour le retour :</p>
+    <ul>
+        <li>Veuillez vous présenter à l'accueil de la bibliothèque</li>
+        <li>Remettez le livre au personnel</li>
+        <li>Vous recevrez une confirmation de retour</li>
+    </ul>
+    
+    <p>Merci de votre compréhension.</p>
+    
+    <p>Cordialement,<br>L'équipe de la bibliothèque</p>
+</body>
+</html> 

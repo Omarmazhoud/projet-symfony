@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes emprunts{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1 class="mb-4">Mes emprunts</h1>
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Emprunts en cours</h2>
+        </div>
+        <div class="card-body">
+            {% if empruntsActifs is empty %}
+                <div class="alert alert-info">
+                    Vous n'avez aucun emprunt en cours.
+                </div>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Livre</th>
+                                <th>Date d'emprunt</th>
+                                <th>Date de retour prévue</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for emprunt in empruntsActifs %}
+                                <tr>
+                                    <td>
+                                        {% if emprunt.livre is defined and emprunt.livre is not null %}
+                                            <a href="{{ path('app_livre_show', {'id': emprunt.livre.id}) }}">
+                                                {{ emprunt.livre.titre }}
+                                            </a>
+                                        {% else %}
+                                            Livre non disponible
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ emprunt.date_emprunt|date('d/m/Y') }}</td>
+                                    <td>{{ emprunt.date_emprunt|date_modify('+14 days')|date('d/m/Y') }}</td>
+                                    <td>
+                                        {% set dateRetourPrevue = emprunt.date_emprunt|date_modify('+14 days') %}
+                                        {% set joursRestants = date(dateRetourPrevue).diff(date()).days %}
+                                        {% if joursRestants <= 2 %}
+                                            <span class="badge bg-danger">À rendre bientôt</span>
+                                        {% else %}
+                                            <span class="badge bg-success">En cours</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} 
